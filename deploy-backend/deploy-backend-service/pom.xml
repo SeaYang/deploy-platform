@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.seayang.deploy</groupId>
+        <artifactId>deploy-backend</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>deploy-backend-service</artifactId>
+    <description>业务层 - 核心业务逻辑、Controller、启动类</description>
+
+    <dependencies>
+        <!-- common 模块 -->
+        <dependency>
+            <groupId>com.seayang.deploy</groupId>
+            <artifactId>deploy-backend-common</artifactId>
+        </dependency>
+
+        <!-- dao 模块 -->
+        <dependency>
+            <groupId>com.seayang.deploy</groupId>
+            <artifactId>deploy-backend-dao</artifactId>
+        </dependency>
+
+        <!-- facade 模块 -->
+        <dependency>
+            <groupId>com.seayang.deploy</groupId>
+            <artifactId>deploy-backend-facade</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Starter WebMvc -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Actuator (健康检查) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Nacos 服务注册与发现 (Spring Cloud Alibaba) -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Spring Boot WebMvc Test (RestClient 测试支持) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.seayang.deploy.service.bootstrap.Application</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
