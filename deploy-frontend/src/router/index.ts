@@ -19,6 +19,24 @@ const router = createRouter({
           name: 'deploy-record',
           component: () => import('@/views/deploy-record/DeployRecordView.vue'),
         },
+        {
+          // 应用管理（后台配置）：只新增、查询
+          path: 'app',
+          name: 'app',
+          component: () => import('@/views/app/AppList.vue'),
+        },
+        {
+          // 集群管理（后台配置）：只新增、查询
+          path: 'cluster',
+          name: 'cluster',
+          component: () => import('@/views/cluster/ClusterList.vue'),
+        },
+        {
+          // 应用集群管理（后台配置）：部署规格增删改查，支持 ?appName= / ?clusterCode= 预过滤
+          path: 'app-kubernetes-cluster',
+          name: 'app-kubernetes-cluster',
+          component: () => import('@/views/app-kubernetes-cluster/AppKubernetesClusterList.vue'),
+        },
       ],
     },
     {

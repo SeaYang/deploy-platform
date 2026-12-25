@@ -5,12 +5,56 @@ spring:
   application:
     name: deploy-backend
 
+  # Jackson 配置：Date 字段统一序列化为 yyyy-MM-dd HH:mm:ss（参照 pipeline-server），
+  # 前端拿到即为可读字符串，无需再转
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+
   cloud:
     nacos:
       discovery:
         # 本地开发默认不注册到 Nacos；需要时改为 true 并配置 server-addr
         enabled: false
         server-addr: 127.0.0.1:8848
+
+  # 数据源配置（参照 pipeline-server，数据库为 deploy）
+  # 说明：Druid 由 MybatisPlusConfig 手动装配（druid-spring-boot-3-starter 自动配置与 Boot 4 不兼容），
+  # 连接信息与池参数统一绑定到 spring.datasource.druid 前缀下
+  datasource:
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://127.0.0.1:3306/deploy?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      username: root
+      password: admin
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+
+  # 允许 Bean 定义覆盖
+  main:
+    allow-bean-definition-overriding: true
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*Mapper.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    # 开发环境可开启 SQL 日志，生产环境注释掉
+    # log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
 
 # Actuator 健康检查
 management:

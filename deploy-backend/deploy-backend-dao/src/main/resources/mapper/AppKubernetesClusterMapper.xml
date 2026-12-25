@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.seayang.deploy.dao.mapper.AppKubernetesClusterMapper">
+
+    <resultMap id="BaseResultMap" type="com.seayang.deploy.dao.entity.AppKubernetesCluster">
+        <id column="id" property="id"/>
+        <result column="app_name" property="appName"/>
+        <result column="cluster_code" property="clusterCode"/>
+        <result column="requests_cpu" property="requestsCpu"/>
+        <result column="requests_memory" property="requestsMemory"/>
+        <result column="limits_cpu" property="limitsCpu"/>
+        <result column="limits_memory" property="limitsMemory"/>
+        <result column="replicas" property="replicas"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="deleted" property="deleted"/>
+    </resultMap>
+
+    <!-- 关联 + 集群派生字段（cluster_type / cluster_env） -->
+    <resultMap id="DetailResultMap" type="com.seayang.deploy.dao.entity.AppKubernetesClusterDetail"
+               extends="BaseResultMap">
+        <result column="cluster_type" property="clusterType"/>
+        <result column="cluster_env" property="clusterEnv"/>
+    </resultMap>
+
+    <!--
+        关联表 JOIN cluster：两边都手动加 deleted = 0（决策 R6：JOIN 的 cluster 也需未删除；
+        自定义 SQL 不会被 MyBatis-Plus 逻辑删除插件自动追加条件）。
+        使用 INNER JOIN：集群已逻辑删除时，其关联记录视为悬空引用，不对外展示。
+    -->
+    <sql id="Detail_From">
+        FROM app_kubernetes_cluster r
+        INNER JOIN cluster c ON c.code = r.cluster_code AND c.deleted = 0
+        WHERE r.deleted = 0
+        <if test="appName != null and appName != ''">
+            AND r.app_name = #{appName}
+        </if>
+        <if test="clusterCode != null and clusterCode != ''">
+            AND r.cluster_code = #{clusterCode}
+        </if>
+        <if test="env != null and env != ''">
+            AND c.env = #{env}
+        </if>
+    </sql>
+
+    <sql id="Detail_Column_List">
+        r.id, r.app_name, r.cluster_code, r.requests_cpu, r.requests_memory,
+        r.limits_cpu, r.limits_memory, r.replicas, r.create_time, r.update_time, r.deleted,
+        c.type AS cluster_type, c.env AS cluster_env
+    </sql>
+
+    <select id="selectDetailList" resultMap="DetailResultMap">
+        SELECT <include refid="Detail_Column_List"/>
+        <include refid="Detail_From"/>
+        ORDER BY r.id ASC
+    </select>
+
+    <!-- 分页由 MyBatis-Plus 分页插件自动改写，这里无需手写 LIMIT -->
+    <select id="selectDetailPage" resultMap="DetailResultMap">
+        SELECT <include refid="Detail_Column_List"/>
+        <include refid="Detail_From"/>
+        ORDER BY r.id DESC
+    </select>
+
+    <select id="selectDetailById" resultMap="DetailResultMap">
+        SELECT <include refid="Detail_Column_List"/>
+        FROM app_kubernetes_cluster r
+        INNER JOIN cluster c ON c.code = r.cluster_code AND c.deleted = 0
+        WHERE r.deleted = 0
+          AND r.id = #{id}
+    </select>
+
+</mapper>

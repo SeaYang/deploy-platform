@@ -7,19 +7,36 @@ defineProps<{ isCollapse: boolean }>()
 const route = useRoute()
 const router = useRouter()
 
-/** 菜单项：index 与路由路径保持一致，便于高亮与跳转 */
+/**
+ * 菜单项：index 与路由路径保持一致，便于高亮与跳转。
+ * 顶层菜单：首页、发布记录、后台配置（含应用管理 / 集群管理 / 应用集群管理）。
+ */
 interface MenuItem {
   index: string
   title: string
   icon: string
+  children?: MenuItem[]
 }
 
 const menus: MenuItem[] = [
   { index: '/home', title: '首页', icon: 'HomeFilled' },
   { index: '/deploy-record', title: '发布记录', icon: 'List' },
+  {
+    index: '/config',
+    title: '后台配置',
+    icon: 'Setting',
+    children: [
+      { index: '/app', title: '应用管理', icon: '' },
+      { index: '/cluster', title: '集群管理', icon: '' },
+      { index: '/app-kubernetes-cluster', title: '应用集群管理', icon: '' },
+    ],
+  },
 ]
 
-/** 根据当前路由路径计算高亮的菜单 index */
+/**
+ * 根据当前路由路径计算高亮的菜单 index。
+ * 子菜单项（如 /app）需作为 default-active，父分组由 el-menu 自动展开高亮。
+ */
 const activeMenu = computed(() => route.path)
 
 const handleMenuSelect = (index: string) => {
@@ -44,10 +61,23 @@ const handleMenuSelect = (index: string) => {
       :default-active="activeMenu"
       @select="handleMenuSelect"
     >
-      <el-menu-item v-for="item in menus" :key="item.index" :index="item.index">
-        <el-icon><component :is="item.icon" /></el-icon>
-        <template #title>{{ item.title }}</template>
-      </el-menu-item>
+      <template v-for="item in menus" :key="item.index">
+        <!-- 有子菜单：渲染为可展开分组 -->
+        <el-sub-menu v-if="item.children?.length" :index="item.index">
+          <template #title>
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </template>
+          <el-menu-item v-for="child in item.children" :key="child.index" :index="child.index">
+            <template #title>{{ child.title }}</template>
+          </el-menu-item>
+        </el-sub-menu>
+        <!-- 无子菜单：普通菜单项 -->
+        <el-menu-item v-else :index="item.index">
+          <el-icon><component :is="item.icon" /></el-icon>
+          <template #title>{{ item.title }}</template>
+        </el-menu-item>
+      </template>
     </el-menu>
   </el-aside>
 </template>

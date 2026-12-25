@@ -10,11 +10,11 @@ import lombok.Data;
 @Data
 public class Result<T> {
 
-    /** 成功状态码 */
-    public static final int SUCCESS_CODE = 0;
+    /** 成功状态码（与 HTTP 200 对齐，和 pipeline-server 保持一致） */
+    public static final int SUCCESS_CODE = 200;
 
-    /** 失败状态码 */
-    public static final int FAIL_CODE = 1;
+    /** 失败状态码（与 HTTP 500 对齐；业务失败时 HTTP 状态仍为 200，由 code 区分） */
+    public static final int FAIL_CODE = 500;
 
     private int code;
 

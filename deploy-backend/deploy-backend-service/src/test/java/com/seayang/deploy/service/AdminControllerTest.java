@@ -24,7 +24,7 @@ class AdminControllerTest {
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
-                .jsonPath("$.code").isEqualTo(0)
+                .jsonPath("$.code").isEqualTo(200)
                 .jsonPath("$.data.appId").isEqualTo("deploy-backend")
                 .jsonPath("$.data.status").isEqualTo("UP")
                 .jsonPath("$.data.version").isEqualTo("1.0.0");
