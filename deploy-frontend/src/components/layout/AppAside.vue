@@ -9,7 +9,7 @@ const router = useRouter()
 
 /**
  * 菜单项：index 与路由路径保持一致，便于高亮与跳转。
- * 顶层菜单：首页、发布记录、后台配置（含应用管理 / 集群管理 / 应用集群管理）。
+ * 顶层菜单：后台配置（含应用管理 / 集群管理 / 应用集群管理）。
  */
 interface MenuItem {
   index: string
@@ -19,8 +19,6 @@ interface MenuItem {
 }
 
 const menus: MenuItem[] = [
-  { index: '/home', title: '首页', icon: 'HomeFilled' },
-  { index: '/deploy-record', title: '发布记录', icon: 'List' },
   {
     index: '/config',
     title: '后台配置',
@@ -49,8 +47,8 @@ const handleMenuSelect = (index: string) => {
     <div
       class="aside-title"
       :class="{ 'is-collapse': isCollapse }"
-      title="返回首页"
-      @click="router.push('/')"
+      title="返回应用管理"
+      @click="router.push('/app')"
     >
       <span v-if="!isCollapse">发布平台</span>
       <span v-else>发布</span>
@@ -59,6 +57,7 @@ const handleMenuSelect = (index: string) => {
       :collapse="isCollapse"
       :collapse-transition="false"
       :default-active="activeMenu"
+      :default-openeds="['/config']"
       @select="handleMenuSelect"
     >
       <template v-for="item in menus" :key="item.index">

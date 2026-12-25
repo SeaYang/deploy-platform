@@ -26,6 +26,13 @@
             <artifactId>slf4j-api</artifactId>
         </dependency>
 
+        <!-- AOP（登录态校验切面 LoginAspect 基于 AspectJ 注解切面）。
+             Spring Boot 4 已将 spring-boot-starter-aop 更名为 spring-boot-starter-aspectj，版本由父 POM 管理 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aspectj</artifactId>
+        </dependency>
+
         <!-- Lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>

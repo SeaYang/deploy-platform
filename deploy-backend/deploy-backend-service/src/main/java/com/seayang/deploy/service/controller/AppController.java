@@ -1,7 +1,8 @@
 package com.seayang.deploy.service.controller;
 
-import com.seayang.deploy.common.enums.ProgrammingLanguageEnum;
 import com.seayang.deploy.common.result.Result;
+import com.seayang.deploy.common.auth.RequireLogin;
+import com.seayang.deploy.common.enums.ProgrammingLanguageEnum;
 import com.seayang.deploy.facade.api.AppApi;
 import com.seayang.deploy.facade.request.AppCreateRequest;
 import com.seayang.deploy.facade.request.AppQueryRequest;
@@ -22,9 +23,12 @@ import java.util.stream.Collectors;
  * <p>
  * 路径由 facade 的 {@link AppApi} 统一定义，这里不再加 @RequestMapping 前缀。
  * 应用只新增、查询（决策 D7），不提供修改与删除接口。
+ * <p>
+ * 类上标注 {@link RequireLogin}：所有应用接口均需登录态（请求头 {@code x-user-id}），未登录返回 code=401。
  */
 @Slf4j
 @RestController
+@RequireLogin
 public class AppController implements AppApi {
 
     @Autowired

@@ -1,12 +1,14 @@
 package com.seayang.deploy.service;
 
 import com.seayang.deploy.service.bootstrap.Application;
+import com.seayang.deploy.service.support.RestTestClientSupport;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.client.RestTestClient;
@@ -19,9 +21,12 @@ import static org.assertj.core.api.Assertions.assertThat;
  * 覆盖完整 HTTP 链路：Controller → Service → Repository → MySQL，验证 JSON 序列化、
  * 参数校验与业务异常（BusinessException → Result.code=1）。
  * 测试数据使用 smoke_ 前缀，结束后物理清理。
+ * <p>
+ * 业务接口要求登录态：由 {@link RestTestClientSupport} 统一附加 {@code x-user-id} 默认头。
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, classes = Application.class)
 @AutoConfigureRestTestClient
+@Import(RestTestClientSupport.class)
 class AppClusterRelationApiIntegrationTest {
 
     private static final String PREFIX = "smoke_";

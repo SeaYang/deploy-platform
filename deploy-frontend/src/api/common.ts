@@ -11,6 +11,9 @@ export interface ApiResult<T> {
 /** 成功状态码 */
 export const SUCCESS_CODE = 200
 
+/** 未登录 / 登录态失效状态码（后端 @RequireLogin 校验失败时返回，HTTP 状态仍为 200） */
+export const UNAUTHORIZED_CODE = 401
+
 /** 枚举选项（对应后端 EnumOptionResponse，供集群类型 / 环境 / 编程语言等下拉使用） */
 export interface EnumOption {
   code: string

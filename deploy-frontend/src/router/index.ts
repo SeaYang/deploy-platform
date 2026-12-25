@@ -1,24 +1,22 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { getAccount } from '@/utils/auth'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
+      // 登录页：独立路由，不套布局壳（无顶栏 / 侧栏）
+      path: '/login',
+      name: 'login',
+      component: () => import('@/views/LoginView.vue'),
+      meta: { public: true },
+    },
+    {
       // 主布局：顶部栏 + 左侧菜单栏 + 右侧内容区，业务页面均作为其子路由
       path: '/',
       component: () => import('@/layouts/DefaultLayout.vue'),
-      redirect: '/home',
+      redirect: '/app',
       children: [
-        {
-          path: 'home',
-          name: 'home',
-          component: () => import('@/views/home/HomeView.vue'),
-        },
-        {
-          path: 'deploy-record',
-          name: 'deploy-record',
-          component: () => import('@/views/deploy-record/DeployRecordView.vue'),
-        },
         {
           // 应用管理（后台配置）：只新增、查询
           path: 'app',
@@ -44,8 +42,27 @@ const router = createRouter({
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/views/NotFoundView.vue'),
+      meta: { public: true },
     },
   ],
+})
+
+/**
+ * 全局前置守卫：登录态判断（主机制）。
+ *
+ * - 未登录访问受保护页面 → 跳登录页，并携带 redirect 回跳地址；
+ * - 已登录访问登录页 → 直接回首页（/app），避免重复登录。
+ *
+ * 请求拦截器（src/utils/request.ts）作为兜底：后端返回 code=401 时同样清账号并跳登录页。
+ */
+router.beforeEach((to) => {
+  const account = getAccount()
+  if (!to.meta.public && !account) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+  if (to.name === 'login' && account) {
+    return { path: '/' }
+  }
 })
 
 export default router

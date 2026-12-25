@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 function goHome() {
-  router.push('/')
+  router.push('/app')
 }
 </script>
 
@@ -13,7 +13,7 @@ function goHome() {
     <div class="not-found__code">404</div>
     <div class="not-found__title">页面不存在</div>
     <div class="not-found__desc">抱歉，您访问的页面走丢了。</div>
-    <el-button type="primary" @click="goHome">返回首页</el-button>
+    <el-button type="primary" @click="goHome">返回应用管理</el-button>
   </div>
 </template>
 

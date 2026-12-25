@@ -6,8 +6,13 @@
 
 ```
 deploy-platform/
-├── deploy-backend/     # Java 后端（Spring Cloud Alibaba）
-└── deploy-frontend/    # Vue 前端（规划中）
+├── deploy-backend/
+│   ├── deploy-backend-common/   # 公共模块：常量、枚举、工具类、统一返回结果、异常定义、登录态校验（auth 包）
+│   ├── deploy-backend-dao/       # 数据访问层：Entity、Mapper、Repository
+│   ├── deploy-backend-facade/    # 对外接口层：API 契约、请求 / 响应 DTO
+│   ├── deploy-backend-service/   # 业务层：Controller、Service、启动类、配置
+│   └── sql/                     # 建表脚本（聚合脚本 init.sql）
+└── deploy-frontend/    # Vue 前端（Vue 3 + TS + Vite + Element Plus，含登录页）
 ```
 
 ## deploy-backend
@@ -48,6 +53,32 @@ deploy-platform/
 
 三张表均为逻辑删除（`deleted`），业务键唯一性由服务层校验，不使用数据库唯一索引与物理外键。
 
+### 登录态校验
+
+与 pipeline-server 保持一致，采用「请求头透传账号 + 注解式校验」的轻量方案（mock 登录态，无 token / 密码 / 过期时间）：
+
+| 组件 | 位置 | 说明 |
+|---|---|---|
+| `UserIdFilter` | `deploy-backend-common/.../common/auth` | 最高优先级 Filter，从请求头 `x-user-id`（缺失时回退同名 query param）提取账号写入 `UserContext`（ThreadLocal），`finally` 中清除 |
+| `@RequireLogin` | 同上 | 可加在类 / 方法上；方法级优先于类级，`@RequireLogin(false)` 显式放开 |
+| `LoginAspect` | 同上 | AOP 切面拦截标注了 `@RequireLogin` 的 Controller，`UserContext.isLogin()` 为 false 时抛 `UnauthorizedException` |
+| `UnauthorizedException` | `.../common/exception` | 业务码 **401**，由 `GlobalExceptionHandler` 转为 `Result.fail(401, "未登录或登录态已过期")` |
+
+- 已标注 `@RequireLogin`：`AppController`、`ClusterController`、`AppKubernetesClusterController`（即 `/app/**`、`/cluster/**`、`/app-kubernetes-cluster/**` 全部需要登录）。
+- 不要求登录：`AdminController`（`/admin/health`、`/admin/info`）与 Actuator（`/actuator/health`），供探活使用。
+- 未登录时 **HTTP 状态仍为 200**，由 `code=401` 区分（与其它业务异常一致）；前端 `src/utils/request.ts` 据此清除本地账号并跳转登录页。
+
+```bash
+# 未登录 → code=401
+curl http://localhost:9001/app/page
+# {"code":401,"message":"未登录或登录态已过期","data":null,...}
+
+# 带账号 → 正常返回
+curl -H 'x-user-id: alice' http://localhost:9001/app/languages
+```
+
+> 依赖说明：Spring Boot 4 已将 `spring-boot-starter-aop` 更名为 `spring-boot-starter-aspectj`，common 模块引入的是后者。
+
 ### 本地运行
 
 要求：JDK 17+、Maven 3.6.3+、MySQL 8（本地 `127.0.0.1:3306`，库名 `deploy`，账号 `root/admin`，见 `application.yml`）。
@@ -84,6 +115,8 @@ curl http://localhost:9001/admin/health
 ```
 
 ### 应用 / 集群 / 部署规格接口
+
+以下接口均需登录态（请求头 `x-user-id`），未登录返回 `code=401`。
 
 统一返回 `Result<T>`（`code` 200 成功、500 失败，与 pipeline-server 一致），分页返回 `Result<PageResponse<T>>`。
 

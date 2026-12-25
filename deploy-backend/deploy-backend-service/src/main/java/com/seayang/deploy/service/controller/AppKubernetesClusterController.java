@@ -1,6 +1,7 @@
 package com.seayang.deploy.service.controller;
 
 import com.seayang.deploy.common.result.Result;
+import com.seayang.deploy.common.auth.RequireLogin;
 import com.seayang.deploy.facade.api.AppKubernetesClusterApi;
 import com.seayang.deploy.facade.request.AppKubernetesClusterCreateRequest;
 import com.seayang.deploy.facade.request.AppKubernetesClusterQueryRequest;
@@ -18,9 +19,12 @@ import java.util.List;
  * 应用-K8s 集群关联控制器 - 部署规格
  * <p>
  * 路径由 facade 的 {@link AppKubernetesClusterApi} 统一定义，这里不再加 @RequestMapping 前缀。
+ * <p>
+ * 类上标注 {@link RequireLogin}：所有部署规格接口均需登录态（请求头 {@code x-user-id}），未登录返回 code=401。
  */
 @Slf4j
 @RestController
+@RequireLogin
 public class AppKubernetesClusterController implements AppKubernetesClusterApi {
 
     @Autowired
