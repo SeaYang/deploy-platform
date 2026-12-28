@@ -69,3 +69,10 @@ management:
 logging:
   level:
     com.seayang.deploy: debug
+
+# K8s 客户端连接参数（所有集群共用一套；凭证按集群存在 kubernetes_cluster_credential 表中）
+kubernetes:
+  client:
+    connect-timeout-ms: 10000
+    read-timeout-ms: 30000
+    user-agent: deploy-platform

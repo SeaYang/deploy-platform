@@ -97,6 +97,11 @@ function goRelation(clusterCode: string) {
   router.push({ path: '/app-kubernetes-cluster', query: { clusterCode } })
 }
 
+/** 只有 kubernetes 类型的集群可绑定部署规格，其他类型（vm / bare_metal）不展示「部署规格」按钮 */
+function isKubernetes(type: string): boolean {
+  return type === 'kubernetes'
+}
+
 onMounted(() => {
   loadEnums()
   fetchData()
@@ -242,9 +247,16 @@ async function submitForm() {
       </el-table-column>
       <el-table-column label="操作" width="140" fixed="right">
         <template #default="{ row }">
-          <el-button link type="primary" :icon="Link" @click="goRelation(row.code)"
+          <!-- 部署规格只对 K8s 集群有意义（只有 kubernetes 类型可被应用绑定），其他类型不展示按钮 -->
+          <el-button
+            v-if="isKubernetes(row.type)"
+            link
+            type="primary"
+            :icon="Link"
+            @click="goRelation(row.code)"
             >部署规格</el-button
           >
+          <span v-else class="no-action">-</span>
         </template>
       </el-table-column>
     </el-table>
@@ -350,5 +362,8 @@ async function submitForm() {
   font-size: 12px;
   color: var(--el-text-color-secondary);
   line-height: 1.4;
+}
+.no-action {
+  color: var(--el-text-color-placeholder);
 }
 </style>

@@ -27,8 +27,9 @@ public abstract class BaseDaoIntegrationTest {
         return TEST_PREFIX + name + "_" + (System.nanoTime() % 1_000_000);
     }
 
-    /** 按前缀物理清理三张表的测试数据（顺序：关联 → app / cluster） */
+    /** 按前缀物理清理各表的测试数据（顺序：凭证 / 关联 → app / cluster） */
     protected void cleanupTestData() {
+        jdbcTemplate.update("DELETE FROM kubernetes_cluster_credential WHERE cluster_code LIKE ?", TEST_PREFIX + "%");
         jdbcTemplate.update("DELETE FROM app_kubernetes_cluster WHERE app_name LIKE ? OR cluster_code LIKE ?",
                 TEST_PREFIX + "%", TEST_PREFIX + "%");
         jdbcTemplate.update("DELETE FROM app WHERE app_name LIKE ?", TEST_PREFIX + "%");

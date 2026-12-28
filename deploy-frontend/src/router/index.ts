@@ -35,6 +35,13 @@ const router = createRouter({
           name: 'app-kubernetes-cluster',
           component: () => import('@/views/app-kubernetes-cluster/AppKubernetesClusterList.vue'),
         },
+        {
+          // K8s 集群凭证（后台配置）：为 K8s 集群配置 API Server 地址与 Token，保存前强制测试连接
+          path: 'kubernetes-cluster-credential',
+          name: 'kubernetes-cluster-credential',
+          component: () =>
+            import('@/views/kubernetes-cluster-credential/KubernetesClusterCredentialList.vue'),
+        },
       ],
     },
     {
