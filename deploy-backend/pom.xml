@@ -35,6 +35,8 @@
         <mybatis-plus.version>3.5.19</mybatis-plus.version>
         <mysql-connector.version>9.5.0</mysql-connector.version>
         <druid.version>1.2.28</druid.version>
+        <!-- K8s 官方 Java 客户端：对应 K8s 1.23 API 模型，本期只用 VersionApi / CoreV1Api，对旧版集群向后兼容 -->
+        <kubernetes-client.version>17.0.1</kubernetes-client.version>
         <reversion>1.0.0</reversion>
     </properties>
 
@@ -84,6 +86,13 @@
                 <groupId>com.alibaba</groupId>
                 <artifactId>druid-spring-boot-3-starter</artifactId>
                 <version>${druid.version}</version>
+            </dependency>
+
+            <!-- K8s 官方 Java 客户端（client-java），底层 OkHttp，由 service 模块引入 -->
+            <dependency>
+                <groupId>io.kubernetes</groupId>
+                <artifactId>client-java</artifactId>
+                <version>${kubernetes-client.version}</version>
             </dependency>
 
             <!-- 子模块版本管理 -->

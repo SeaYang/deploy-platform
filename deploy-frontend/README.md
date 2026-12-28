@@ -74,7 +74,7 @@ VITE_DEV_PROXY_TARGET=http://localhost:9001 npm run dev
 deploy-frontend/
 ├── public/                 # 静态资源
 ├── src/
-│   ├── api/                # 后端接口封装（按模块拆分：app / cluster / appKubernetesCluster）
+│   ├── api/                # 后端接口封装（按模块拆分：app / cluster / appKubernetesCluster / kubernetesClusterCredential）
 │   ├── assets/             # 全局样式
 │   ├── components/layout/  # 布局子组件（顶栏 / 侧栏 / 内容区）
 │   ├── layouts/            # 页面布局壳
@@ -96,7 +96,8 @@ deploy-frontend/
 | （无，独立页） | `/login` | 登录页，输入小写英文字母账号 |
 | 后台配置 → 应用管理 | `/app` | 应用新增 / 查询（分页、按应用名模糊 / 编程语言筛选）；应用只增删不提供修改、删除。登录后默认落地页 |
 | 后台配置 → 集群管理 | `/cluster` | 集群新增 / 查询（按编码模糊 / 类型 / 环境筛选）；类型与环境选项来自后端枚举接口 |
-| 后台配置 → 应用集群管理 | `/app-kubernetes-cluster` | 应用在 K8s 集群上的部署规格增删改查；支持从应用 / 集群页跳入并按 `?appName=` / `?clusterCode=` 预过滤 |
+| 后台配置 → 应用集群管理 | `/app-kubernetes-cluster` | 应用在 K8s 集群上的部署规格增删改查；支持从应用 / 集群页跳入并按 `?appName=` / `?clusterCode=` 预过滤。集群管理页的「部署规格」按钮只对 `kubernetes` 类型集群显示，`vm` / `bare_metal` 行显示 `-` |
+| 后台配置 → K8s 集群凭证 | `/kubernetes-cluster-credential` | 为 K8s 集群配置 API Server 地址与 ServiceAccount Token（Upsert）；「测试连接」就地展示结果（成功显示版本与耗时，失败按 CONNECT / AUTH / FORBIDDEN 给出可读提示，地址可达时附版本号）；保存前服务端强制探测，失败拒绝落库；Token 永不回显明文，列表只显示末 4 位脱敏值。设计见 [docs/design/k8s访问接入.md](../docs/design/k8s访问接入.md) |
 
 ## 接口约定
 
