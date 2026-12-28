@@ -8,12 +8,16 @@
 deploy-platform/
 ├── deploy-backend/    # 后端服务（Maven 多模块）
 ├── deploy-frontend/   # 前端应用（Vue 3 + TS + Vite + Element Plus）
+├── manifests/         # K8s 清单（Argo Rollouts 安装文件副本、CD 身份 RBAC）
+├── scripts/           # 工具脚本（CRD → OpenAPI → Java 实体类生成）
 └── docs/              # 设计文档
 ```
 
 ## deploy-backend
 
 后端服务，基于 JDK 17 + Spring Boot 4 + MyBatis-Plus + MySQL 8，提供应用 / 集群 / 部署规格 / K8s 集群凭证等基础数据接口。访问 K8s 集群使用官方客户端 `io.kubernetes:client-java`（17.0.1），凭证按集群保存在 `kubernetes_cluster_credential` 表，`KubernetesClient` 按集群编码懒加载并缓存 `ApiClient`，供后续发布执行器复用。
+
+发布策略采用 Argo Rollouts：`Rollout` 的强类型实体类由官方 CRD 生成（`scripts/crd-to-openapi.py` + openapi-generator，产物提交进 git），`RolloutAgent` 在 `service` 模块提供按集群编码的查询 / 暂停 / 晋级 / 中止 / 重试等操作，已在真实集群验证。
 
 详细设计见 [docs/design/](./docs/design/)，建表脚本在 `deploy-backend/sql/`（聚合脚本 `init.sql`）。
 
@@ -37,7 +41,21 @@ java -jar deploy-backend-service/target/deploy-backend-service-1.0.0.jar
 ```bash
 # 单元测试 + 集成测试（DAO / 接口集成测试需连接本地 MySQL deploy 库）
 mvn test
+
+# Argo Rollouts 集群集成测试（默认跳过；需本地 MySQL 中已为该集群配置 CD 凭证，且已 apply manifests/rollouts-cd-rbac.yml）
+mvn -f deploy-backend/pom.xml -pl deploy-backend-service -am test \
+    -Dtest=RolloutAgentClusterIT -Dcluster.it=true -Dcluster.code=k8s-master
 ```
+
+### 重新生成 Argo Rollouts 实体类（CRD 升级时）
+
+```bash
+python3 scripts/crd-to-openapi.py                                             # CRD -> OpenAPI
+mvn -f deploy-backend/pom.xml -pl deploy-backend-service -Pgen-crd openapi-generator:generate
+python3 scripts/crd-to-openapi.py postprocess                                 # 后处理
+```
+
+日常构建不触发生成器；详见 [docs/design/Argo Rollouts 接入设计.md](./docs/design/Argo%20Rollouts%20接入设计.md)。
 
 ### 启用 Nacos 注册
 

@@ -1,0 +1,105 @@
+{
+  "apiVersion": "argoproj.io/v1alpha1",
+  "kind": "RolloutList",
+  "metadata": {
+    "resourceVersion": "1"
+  },
+  "items": [
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Rollout",
+      "metadata": {
+        "annotations": {
+          "rollout.argoproj.io/revision": "2"
+        },
+        "name": "rollout-bluegreen",
+        "namespace": "default"
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app": "rollout-bluegreen"
+          }
+        },
+        "strategy": {
+          "blueGreen": {
+            "activeService": "rollout-bluegreen-active",
+            "autoPromotionEnabled": false,
+            "previewService": "rollout-bluegreen-preview",
+            "scaleDownDelaySeconds": 120
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "rollout-bluegreen"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "args": [
+                  "-listen=:8080",
+                  "-text=green"
+                ],
+                "image": "example/demo:1.0.0",
+                "name": "rollouts-demo",
+                "resources": {}
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "HPAReplicas": 3,
+        "availableReplicas": 3,
+        "blueGreen": {
+          "activeSelector": "77c66cb486",
+          "previewSelector": "77c66cb486"
+        },
+        "canary": {},
+        "conditions": [
+          {
+            "message": "Rollout has minimum availability",
+            "reason": "AvailableReason",
+            "status": "True",
+            "type": "Available"
+          },
+          {
+            "message": "Rollout is healthy",
+            "reason": "RolloutHealthy",
+            "status": "True",
+            "type": "Healthy"
+          },
+          {
+            "message": "ReplicaSet \"rollout-bluegreen-77c66cb486\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "message": "RolloutCompleted",
+            "reason": "RolloutCompleted",
+            "status": "True",
+            "type": "Completed"
+          },
+          {
+            "message": "Rollout is paused",
+            "reason": "RolloutPaused",
+            "status": "False",
+            "type": "Paused"
+          }
+        ],
+        "currentPodHash": "",
+        "observedGeneration": "",
+        "phase": "Healthy",
+        "readyReplicas": 3,
+        "replicas": 3,
+        "selector": "",
+        "stableRS": "",
+        "updatedReplicas": 3
+      }
+    }
+  ]
+}

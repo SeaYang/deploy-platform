@@ -1,0 +1,72 @@
+# CD 专用身份：供发布系统（demo-service / pipeline-server 的 CD 部分）操作 Argo Rollouts。
+#
+# 为什么不复用 CI 的 argo-server token：
+#   argo-server 的权限来自 argo-server-cluster-role，只覆盖 Argo Workflows 资源（workflows、
+#   workflowtemplates 等），不含 argoproj.io/rollouts，直接用会 403：
+#     rollouts.argoproj.io is forbidden: User "system:serviceaccount:argo:argo-server"
+#     cannot list resource "rollouts" in API group "argoproj.io"
+#   CI / CD 职责不同，分开后：审计日志可区分身份、token 可独立轮换、权限互不膨胀。
+#
+# 命名空间说明：
+#   SA 建在 argo-rollouts（与 Argo Rollouts 控制器同 ns，表示"属于 CD 这条线"），
+#   但权限范围由 ClusterRoleBinding 决定，与 SA 所在 ns 无关 —— 本清单是集群级授权，不限制 namespace。
+#
+# 权限范围（集群级，不限制 namespace）：
+#   - argoproj.io/rollouts（含 status / scale 子资源）：查询 + 发布操作（pause / promote / abort / 改 replicas）
+#   - argoproj.io/analysisruns / experiments：Rollout 的分析步骤会创建，查询发布进度需读取
+#   - apps/deployments、replicasets；core/services：Rollout 的 workloadRef 指向 Deployment 时需读写
+#   - core/pods、pods/log、events（只读）：查看发布过程、Pod 状态与日志
+#   - apiextensions.k8s.io/customresourcedefinitions（只读）：核对集群实际安装的 Rollout CRD 版本
+#
+# K8s 1.23：apply 后 API server 会自动为 SA 创建 token Secret（rollouts-cd-client-token-xxxxx，后缀随机），无需手写。
+#      自动创建的 Secret 上 SA 名字是 annotation 而非 label，用 -l 过滤会得到 No resources found。
+#
+# 应用：kubectl apply -f deploy/k8s/rollouts-cd-rbac.yml
+# 取 token：kubectl -n argo-rollouts get secret | grep rollouts-cd-client-token      # 先看完整名字
+#           kubectl -n argo-rollouts get secret <完整名字> -o jsonpath='{.data.token}' | base64 -d
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rollouts-cd-client
+  namespace: argo-rollouts
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: rollouts-cd-client
+rules:
+  - apiGroups: ["argoproj.io"]
+    resources:
+      - rollouts
+      - rollouts/status
+      - rollouts/scale
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["argoproj.io"]
+    resources: ["analysisruns", "experiments"]
+    verbs: ["get", "list", "watch", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apiextensions.k8s.io"]
+    resources: ["customresourcedefinitions"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: rollouts-cd-client-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: rollouts-cd-client
+subjects:
+  - kind: ServiceAccount
+    name: rollouts-cd-client
+    namespace: argo-rollouts

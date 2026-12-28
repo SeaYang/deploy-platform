@@ -97,4 +97,63 @@
         </plugins>
     </build>
 
+    <profiles>
+        <!--
+          手动生成 Argo Rollouts 实体类（CRD -> OpenAPI -> Java models）。
+
+          触发方式（唯一）：
+              mvn -f deploy-backend/pom.xml -pl deploy-backend-service -Pgen-crd openapi-generator:generate
+
+          设计要点：
+            1. profile 默认不激活：mvn clean package / install / IDE 导入时本插件完全不参与构建。
+            2. 不绑定 <executions>：即使激活 profile 也不会自动执行，必须显式调用 goal。
+            3. 生成产物 src/main/java/.../k8s/argo/rollouts/model 提交进 git，克隆即可编译。
+
+          前置：先执行 python3 scripts/crd-to-openapi.py 生成 src/main/resources/crd/rollout-openapi.yaml，
+               再执行 python3 scripts/crd-to-openapi.py postprocess 做后处理。
+          版本：7.29.0（JDK 17 可用；7.x 需要 JDK 11+）。dateLibrary=java8 使 date-time 字段生成为
+               java.time.OffsetDateTime，与 client-java 17.0.1 的 V1ObjectMeta 等类型一致。
+        -->
+        <profile>
+            <id>gen-crd</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.openapitools</groupId>
+                        <artifactId>openapi-generator-maven-plugin</artifactId>
+                        <version>7.29.0</version>
+                        <configuration>
+                            <inputSpec>${project.basedir}/src/main/resources/crd/rollout-openapi.yaml</inputSpec>
+                            <generatorName>java</generatorName>
+                            <library>okhttp-gson</library>
+                            <output>${project.basedir}</output>
+                            <modelPackage>com.seayang.deploy.service.k8s.argo.rollouts.model</modelPackage>
+                            <apiPackage>com.seayang.deploy.service.k8s.argo.rollouts.api</apiPackage>
+                            <generateModels>true</generateModels>
+                            <generateModelTests>false</generateModelTests>
+                            <generateApis>false</generateApis>
+                            <generateApiTests>false</generateApiTests>
+                            <generateSupportingFiles>false</generateSupportingFiles>
+                            <configOptions>
+                                <dateLibrary>java8</dateLibrary>
+                                <openApiNullable>false</openApiNullable>
+                                <hideGenerationTimestamp>true</hideGenerationTimestamp>
+                            </configOptions>
+                            <!--
+                              IntOrString / V1ObjectMeta / V1ListMeta / V1LabelSelector / V1PodTemplateSpec 以及生成器自带的
+                              JSON.java / 校验尾巴，统一在生成后由 scripts/crd-to-openapi.py postprocess 处理，
+                              不在生成器里做映射（schemaMappings 对这些类型行为不稳定）。
+                            -->
+                            <globalProperties>
+                                <supportingFiles>false</supportingFiles>
+                                <modelDocs>false</modelDocs>
+                                <modelTests>false</modelTests>
+                            </globalProperties>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
 </project>

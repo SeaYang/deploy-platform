@@ -76,3 +76,7 @@ logs/
 *.swp
 *.swo
 *~
+
+# ===================== openapi-generator =====================
+# Argo Rollouts 实体类手动生成时产生的元数据，不入库（生成产物 model/ 目录本身入库）
+.openapi-generator/
