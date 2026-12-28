@@ -1,0 +1,1532 @@
+openapi: 3.0.3
+info:
+  title: Argo Rollouts
+  version: v1.5.1 (argoproj.io/v1alpha1)
+  description: Generated from rollouts.argoproj.io in Argo Rollouts v1.5.1 install.yaml by scripts/crd-to-openapi.py.
+paths:
+  /apis/argoproj.io/v1alpha1/rollouts:
+    get:
+      operationId: listRolloutForAllNamespaces
+      summary: list Rollout (all namespaces)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolloutList'
+      tags:
+      - Rollout
+      parameters:
+      - &id001
+        name: labelSelector
+        in: query
+        required: false
+        schema:
+          type: string
+      - &id002
+        name: fieldSelector
+        in: query
+        required: false
+        schema:
+          type: string
+      - &id003
+        name: resourceVersion
+        in: query
+        required: false
+        schema:
+          type: string
+      - &id004
+        name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - &id005
+        name: continue
+        in: query
+        required: false
+        schema:
+          type: string
+      - &id006
+        name: timeoutSeconds
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - &id007
+        name: watch
+        in: query
+        required: false
+        schema:
+          type: boolean
+      - &id008
+        name: pretty
+        in: query
+        required: false
+        schema:
+          type: string
+  /apis/argoproj.io/v1alpha1/namespaces/{namespace}/rollouts:
+    get:
+      operationId: listNamespacedRollout
+      summary: list / watch Rollout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolloutList'
+      tags:
+      - Rollout
+      parameters:
+      - &id009
+        name: namespace
+        in: path
+        required: true
+        schema:
+          type: string
+      - *id001
+      - *id002
+      - *id003
+      - *id004
+      - *id005
+      - *id006
+      - *id007
+      - *id008
+    post:
+      operationId: createNamespacedRollout
+      summary: create Rollout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rollout'
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rollout'
+      tags:
+      - Rollout
+      parameters:
+      - *id009
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: &id011
+              $ref: '#/components/schemas/Rollout'
+    delete:
+      operationId: deletecollectionNamespacedRollout
+      summary: delete collection of Rollout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+      tags:
+      - Rollout
+      parameters:
+      - *id009
+      - *id001
+      - *id002
+      - *id003
+      - *id004
+      - *id005
+      - *id006
+      - *id007
+      - *id008
+  /apis/argoproj.io/v1alpha1/namespaces/{namespace}/rollouts/{name}:
+    get:
+      operationId: readNamespacedRollout
+      summary: read Rollout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rollout'
+      tags:
+      - Rollout
+      parameters: &id010
+      - *id009
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+    put:
+      operationId: replaceNamespacedRollout
+      summary: replace Rollout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rollout'
+      tags:
+      - Rollout
+      parameters: *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: *id011
+    patch:
+      operationId: patchNamespacedRollout
+      summary: patch Rollout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rollout'
+      tags:
+      - Rollout
+      parameters: *id010
+      requestBody:
+        required: true
+        content:
+          application/json-patch+json:
+            schema:
+              type: array
+              items:
+                type: object
+          application/merge-patch+json:
+            schema:
+              type: object
+          application/strategic-merge-patch+json:
+            schema:
+              type: object
+          application/apply-patch+yaml:
+            schema:
+              type: string
+    delete:
+      operationId: deleteNamespacedRollout
+      summary: delete Rollout
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+      tags:
+      - Rollout
+      parameters: *id010
+  /apis/argoproj.io/v1alpha1/namespaces/{namespace}/rollouts/{name}/status:
+    get:
+      operationId: readNamespacedRolloutStatus
+      summary: read Rollout status
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rollout'
+      tags:
+      - Rollout
+      parameters: *id010
+    put:
+      operationId: replaceNamespacedRolloutStatus
+      summary: replace Rollout status
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rollout'
+      tags:
+      - Rollout
+      parameters: *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: *id011
+    patch:
+      operationId: patchNamespacedRolloutStatus
+      summary: patch Rollout status
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rollout'
+      tags:
+      - Rollout
+      parameters: *id010
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema: &id012
+              type: object
+          application/strategic-merge-patch+json:
+            schema: &id013
+              type: object
+  /apis/argoproj.io/v1alpha1/namespaces/{namespace}/rollouts/{name}/scale:
+    get:
+      operationId: readNamespacedRolloutScale
+      summary: read Rollout scale
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scale'
+      tags:
+      - Rollout
+      parameters: *id010
+    put:
+      operationId: replaceNamespacedRolloutScale
+      summary: replace Rollout scale
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scale'
+      tags:
+      - Rollout
+      parameters: *id010
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Scale'
+    patch:
+      operationId: patchNamespacedRolloutScale
+      summary: patch Rollout scale
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scale'
+      tags:
+      - Rollout
+      parameters: *id010
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema: *id012
+          application/strategic-merge-patch+json:
+            schema: *id013
+components:
+  schemas:
+    Rollout:
+      properties:
+        apiVersion:
+          type: string
+        kind:
+          type: string
+        metadata:
+          $ref: '#/components/schemas/V1ObjectMeta'
+          description: Standard object metadata.
+        spec:
+          properties:
+            analysis:
+              properties:
+                successfulRunHistoryLimit:
+                  format: int32
+                  type: integer
+                unsuccessfulRunHistoryLimit:
+                  format: int32
+                  type: integer
+              type: object
+            minReadySeconds:
+              format: int32
+              type: integer
+            paused:
+              type: boolean
+            progressDeadlineAbort:
+              type: boolean
+            progressDeadlineSeconds:
+              format: int32
+              type: integer
+            replicas:
+              format: int32
+              type: integer
+            restartAt:
+              format: date-time
+              type: string
+            revisionHistoryLimit:
+              format: int32
+              type: integer
+            rollbackWindow:
+              properties:
+                revisions:
+                  format: int32
+                  type: integer
+              type: object
+            selector:
+              $ref: '#/components/schemas/V1LabelSelector'
+            strategy:
+              properties:
+                blueGreen:
+                  properties:
+                    abortScaleDownDelaySeconds:
+                      format: int32
+                      type: integer
+                    activeMetadata:
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          type: object
+                        labels:
+                          additionalProperties:
+                            type: string
+                          type: object
+                      type: object
+                    activeService:
+                      type: string
+                    antiAffinity:
+                      properties:
+                        preferredDuringSchedulingIgnoredDuringExecution:
+                          properties:
+                            weight:
+                              format: int32
+                              type: integer
+                          required:
+                          - weight
+                          type: object
+                        requiredDuringSchedulingIgnoredDuringExecution:
+                          type: object
+                      type: object
+                    autoPromotionEnabled:
+                      type: boolean
+                    autoPromotionSeconds:
+                      format: int32
+                      type: integer
+                    maxUnavailable:
+                      $ref: '#/components/schemas/IntOrString'
+                    postPromotionAnalysis:
+                      properties:
+                        args:
+                          items:
+                            properties:
+                              name:
+                                type: string
+                              value:
+                                type: string
+                              valueFrom:
+                                properties:
+                                  fieldRef:
+                                    properties:
+                                      fieldPath:
+                                        type: string
+                                    required:
+                                    - fieldPath
+                                    type: object
+                                  podTemplateHashValue:
+                                    type: string
+                                type: object
+                            required:
+                            - name
+                            type: object
+                          type: array
+                        dryRun:
+                          items:
+                            properties:
+                              metricName:
+                                type: string
+                            required:
+                            - metricName
+                            type: object
+                          type: array
+                        measurementRetention:
+                          items:
+                            properties:
+                              limit:
+                                format: int32
+                                type: integer
+                              metricName:
+                                type: string
+                            required:
+                            - limit
+                            - metricName
+                            type: object
+                          type: array
+                        templates:
+                          items:
+                            properties:
+                              clusterScope:
+                                type: boolean
+                              templateName:
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    prePromotionAnalysis:
+                      properties:
+                        args:
+                          items:
+                            properties:
+                              name:
+                                type: string
+                              value:
+                                type: string
+                              valueFrom:
+                                properties:
+                                  fieldRef:
+                                    properties:
+                                      fieldPath:
+                                        type: string
+                                    required:
+                                    - fieldPath
+                                    type: object
+                                  podTemplateHashValue:
+                                    type: string
+                                type: object
+                            required:
+                            - name
+                            type: object
+                          type: array
+                        dryRun:
+                          items:
+                            properties:
+                              metricName:
+                                type: string
+                            required:
+                            - metricName
+                            type: object
+                          type: array
+                        measurementRetention:
+                          items:
+                            properties:
+                              limit:
+                                format: int32
+                                type: integer
+                              metricName:
+                                type: string
+                            required:
+                            - limit
+                            - metricName
+                            type: object
+                          type: array
+                        templates:
+                          items:
+                            properties:
+                              clusterScope:
+                                type: boolean
+                              templateName:
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    previewMetadata:
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          type: object
+                        labels:
+                          additionalProperties:
+                            type: string
+                          type: object
+                      type: object
+                    previewReplicaCount:
+                      format: int32
+                      type: integer
+                    previewService:
+                      type: string
+                    scaleDownDelayRevisionLimit:
+                      format: int32
+                      type: integer
+                    scaleDownDelaySeconds:
+                      format: int32
+                      type: integer
+                  required:
+                  - activeService
+                  type: object
+                canary:
+                  properties:
+                    abortScaleDownDelaySeconds:
+                      format: int32
+                      type: integer
+                    analysis:
+                      properties:
+                        args:
+                          items:
+                            properties:
+                              name:
+                                type: string
+                              value:
+                                type: string
+                              valueFrom:
+                                properties:
+                                  fieldRef:
+                                    properties:
+                                      fieldPath:
+                                        type: string
+                                    required:
+                                    - fieldPath
+                                    type: object
+                                  podTemplateHashValue:
+                                    type: string
+                                type: object
+                            required:
+                            - name
+                            type: object
+                          type: array
+                        dryRun:
+                          items:
+                            properties:
+                              metricName:
+                                type: string
+                            required:
+                            - metricName
+                            type: object
+                          type: array
+                        measurementRetention:
+                          items:
+                            properties:
+                              limit:
+                                format: int32
+                                type: integer
+                              metricName:
+                                type: string
+                            required:
+                            - limit
+                            - metricName
+                            type: object
+                          type: array
+                        startingStep:
+                          format: int32
+                          type: integer
+                        templates:
+                          items:
+                            properties:
+                              clusterScope:
+                                type: boolean
+                              templateName:
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    antiAffinity:
+                      properties:
+                        preferredDuringSchedulingIgnoredDuringExecution:
+                          properties:
+                            weight:
+                              format: int32
+                              type: integer
+                          required:
+                          - weight
+                          type: object
+                        requiredDuringSchedulingIgnoredDuringExecution:
+                          type: object
+                      type: object
+                    canaryMetadata:
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          type: object
+                        labels:
+                          additionalProperties:
+                            type: string
+                          type: object
+                      type: object
+                    canaryService:
+                      type: string
+                    dynamicStableScale:
+                      type: boolean
+                    maxSurge:
+                      $ref: '#/components/schemas/IntOrString'
+                    maxUnavailable:
+                      $ref: '#/components/schemas/IntOrString'
+                    minPodsPerReplicaSet:
+                      format: int32
+                      type: integer
+                    pingPong:
+                      properties:
+                        pingService:
+                          type: string
+                        pongService:
+                          type: string
+                      required:
+                      - pingService
+                      - pongService
+                      type: object
+                    scaleDownDelayRevisionLimit:
+                      format: int32
+                      type: integer
+                    scaleDownDelaySeconds:
+                      format: int32
+                      type: integer
+                    stableMetadata:
+                      properties:
+                        annotations:
+                          additionalProperties:
+                            type: string
+                          type: object
+                        labels:
+                          additionalProperties:
+                            type: string
+                          type: object
+                      type: object
+                    stableService:
+                      type: string
+                    steps:
+                      items:
+                        properties:
+                          analysis:
+                            properties:
+                              args:
+                                items:
+                                  properties:
+                                    name:
+                                      type: string
+                                    value:
+                                      type: string
+                                    valueFrom:
+                                      properties:
+                                        fieldRef:
+                                          properties:
+                                            fieldPath:
+                                              type: string
+                                          required:
+                                          - fieldPath
+                                          type: object
+                                        podTemplateHashValue:
+                                          type: string
+                                      type: object
+                                  required:
+                                  - name
+                                  type: object
+                                type: array
+                              dryRun:
+                                items:
+                                  properties:
+                                    metricName:
+                                      type: string
+                                  required:
+                                  - metricName
+                                  type: object
+                                type: array
+                              measurementRetention:
+                                items:
+                                  properties:
+                                    limit:
+                                      format: int32
+                                      type: integer
+                                    metricName:
+                                      type: string
+                                  required:
+                                  - limit
+                                  - metricName
+                                  type: object
+                                type: array
+                              templates:
+                                items:
+                                  properties:
+                                    clusterScope:
+                                      type: boolean
+                                    templateName:
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          experiment:
+                            properties:
+                              analyses:
+                                items:
+                                  properties:
+                                    args:
+                                      items:
+                                        properties:
+                                          name:
+                                            type: string
+                                          value:
+                                            type: string
+                                          valueFrom:
+                                            properties:
+                                              fieldRef:
+                                                properties:
+                                                  fieldPath:
+                                                    type: string
+                                                required:
+                                                - fieldPath
+                                                type: object
+                                              podTemplateHashValue:
+                                                type: string
+                                            type: object
+                                        required:
+                                        - name
+                                        type: object
+                                      type: array
+                                    clusterScope:
+                                      type: boolean
+                                    name:
+                                      type: string
+                                    requiredForCompletion:
+                                      type: boolean
+                                    templateName:
+                                      type: string
+                                  required:
+                                  - name
+                                  - templateName
+                                  type: object
+                                type: array
+                              duration:
+                                type: string
+                              templates:
+                                items:
+                                  properties:
+                                    metadata:
+                                      properties:
+                                        annotations:
+                                          additionalProperties:
+                                            type: string
+                                          type: object
+                                        labels:
+                                          additionalProperties:
+                                            type: string
+                                          type: object
+                                      type: object
+                                    name:
+                                      type: string
+                                    replicas:
+                                      format: int32
+                                      type: integer
+                                    selector:
+                                      properties:
+                                        matchExpressions:
+                                          items:
+                                            properties:
+                                              key:
+                                                type: string
+                                              operator:
+                                                type: string
+                                              values:
+                                                items:
+                                                  type: string
+                                                type: array
+                                            required:
+                                            - key
+                                            - operator
+                                            type: object
+                                          type: array
+                                        matchLabels:
+                                          additionalProperties:
+                                            type: string
+                                          type: object
+                                      type: object
+                                    service:
+                                      properties:
+                                        name:
+                                          type: string
+                                      type: object
+                                    specRef:
+                                      type: string
+                                    weight:
+                                      format: int32
+                                      type: integer
+                                  required:
+                                  - name
+                                  - specRef
+                                  type: object
+                                type: array
+                            required:
+                            - templates
+                            type: object
+                          pause:
+                            properties:
+                              duration:
+                                $ref: '#/components/schemas/IntOrString'
+                            type: object
+                          setCanaryScale:
+                            properties:
+                              matchTrafficWeight:
+                                type: boolean
+                              replicas:
+                                format: int32
+                                type: integer
+                              weight:
+                                format: int32
+                                type: integer
+                            type: object
+                          setHeaderRoute:
+                            properties:
+                              match:
+                                items:
+                                  properties:
+                                    headerName:
+                                      type: string
+                                    headerValue:
+                                      properties:
+                                        exact:
+                                          type: string
+                                        prefix:
+                                          type: string
+                                        regex:
+                                          type: string
+                                      type: object
+                                  required:
+                                  - headerName
+                                  - headerValue
+                                  type: object
+                                type: array
+                              name:
+                                type: string
+                            type: object
+                          setMirrorRoute:
+                            properties:
+                              match:
+                                items:
+                                  properties:
+                                    headers:
+                                      additionalProperties:
+                                        properties:
+                                          exact:
+                                            type: string
+                                          prefix:
+                                            type: string
+                                          regex:
+                                            type: string
+                                        type: object
+                                      type: object
+                                    method:
+                                      properties:
+                                        exact:
+                                          type: string
+                                        prefix:
+                                          type: string
+                                        regex:
+                                          type: string
+                                      type: object
+                                    path:
+                                      properties:
+                                        exact:
+                                          type: string
+                                        prefix:
+                                          type: string
+                                        regex:
+                                          type: string
+                                      type: object
+                                  type: object
+                                type: array
+                              name:
+                                type: string
+                              percentage:
+                                format: int32
+                                type: integer
+                            required:
+                            - name
+                            type: object
+                          setWeight:
+                            format: int32
+                            type: integer
+                        type: object
+                      type: array
+                    trafficRouting:
+                      properties:
+                        alb:
+                          properties:
+                            annotationPrefix:
+                              type: string
+                            ingress:
+                              type: string
+                            rootService:
+                              type: string
+                            servicePort:
+                              format: int32
+                              type: integer
+                            stickinessConfig:
+                              properties:
+                                durationSeconds:
+                                  format: int64
+                                  type: integer
+                                enabled:
+                                  type: boolean
+                              required:
+                              - durationSeconds
+                              - enabled
+                              type: object
+                          required:
+                          - ingress
+                          - servicePort
+                          type: object
+                        ambassador:
+                          properties:
+                            mappings:
+                              items:
+                                type: string
+                              type: array
+                          required:
+                          - mappings
+                          type: object
+                        apisix:
+                          properties:
+                            route:
+                              properties:
+                                name:
+                                  type: string
+                                rules:
+                                  items:
+                                    type: string
+                                  type: array
+                              required:
+                              - name
+                              type: object
+                          type: object
+                        appMesh:
+                          properties:
+                            virtualNodeGroup:
+                              properties:
+                                canaryVirtualNodeRef:
+                                  properties:
+                                    name:
+                                      type: string
+                                  required:
+                                  - name
+                                  type: object
+                                stableVirtualNodeRef:
+                                  properties:
+                                    name:
+                                      type: string
+                                  required:
+                                  - name
+                                  type: object
+                              required:
+                              - canaryVirtualNodeRef
+                              - stableVirtualNodeRef
+                              type: object
+                            virtualService:
+                              properties:
+                                name:
+                                  type: string
+                                routes:
+                                  items:
+                                    type: string
+                                  type: array
+                              required:
+                              - name
+                              type: object
+                          type: object
+                        istio:
+                          properties:
+                            destinationRule:
+                              properties:
+                                canarySubsetName:
+                                  type: string
+                                name:
+                                  type: string
+                                stableSubsetName:
+                                  type: string
+                              required:
+                              - canarySubsetName
+                              - name
+                              - stableSubsetName
+                              type: object
+                            virtualService:
+                              properties:
+                                name:
+                                  type: string
+                                routes:
+                                  items:
+                                    type: string
+                                  type: array
+                                tcpRoutes:
+                                  items:
+                                    properties:
+                                      port:
+                                        format: int64
+                                        type: integer
+                                    type: object
+                                  type: array
+                                tlsRoutes:
+                                  items:
+                                    properties:
+                                      port:
+                                        format: int64
+                                        type: integer
+                                      sniHosts:
+                                        items:
+                                          type: string
+                                        type: array
+                                    type: object
+                                  type: array
+                              required:
+                              - name
+                              type: object
+                            virtualServices:
+                              items:
+                                properties:
+                                  name:
+                                    type: string
+                                  routes:
+                                    items:
+                                      type: string
+                                    type: array
+                                  tcpRoutes:
+                                    items:
+                                      properties:
+                                        port:
+                                          format: int64
+                                          type: integer
+                                      type: object
+                                    type: array
+                                  tlsRoutes:
+                                    items:
+                                      properties:
+                                        port:
+                                          format: int64
+                                          type: integer
+                                        sniHosts:
+                                          items:
+                                            type: string
+                                          type: array
+                                      type: object
+                                    type: array
+                                required:
+                                - name
+                                type: object
+                              type: array
+                          type: object
+                        managedRoutes:
+                          items:
+                            properties:
+                              name:
+                                type: string
+                            required:
+                            - name
+                            type: object
+                          type: array
+                        nginx:
+                          properties:
+                            additionalIngressAnnotations:
+                              additionalProperties:
+                                type: string
+                              type: object
+                            annotationPrefix:
+                              type: string
+                            stableIngress:
+                              type: string
+                            stableIngresses:
+                              items:
+                                type: string
+                              type: array
+                          type: object
+                        plugins:
+                          type: object
+                          x-kubernetes-preserve-unknown-fields: true
+                        smi:
+                          properties:
+                            rootService:
+                              type: string
+                            trafficSplitName:
+                              type: string
+                          type: object
+                        traefik:
+                          properties:
+                            weightedTraefikServiceName:
+                              type: string
+                          required:
+                          - weightedTraefikServiceName
+                          type: object
+                      type: object
+                  type: object
+              type: object
+            template:
+              $ref: '#/components/schemas/V1PodTemplateSpec'
+            workloadRef:
+              properties:
+                apiVersion:
+                  type: string
+                kind:
+                  type: string
+                name:
+                  type: string
+              type: object
+          type: object
+        status:
+          properties:
+            HPAReplicas:
+              format: int32
+              type: integer
+            abort:
+              type: boolean
+            abortedAt:
+              format: date-time
+              type: string
+            alb:
+              properties:
+                canaryTargetGroup:
+                  properties:
+                    arn:
+                      type: string
+                    fullName:
+                      type: string
+                    name:
+                      type: string
+                  required:
+                  - arn
+                  - name
+                  type: object
+                loadBalancer:
+                  properties:
+                    arn:
+                      type: string
+                    fullName:
+                      type: string
+                    name:
+                      type: string
+                  required:
+                  - arn
+                  - name
+                  type: object
+                stableTargetGroup:
+                  properties:
+                    arn:
+                      type: string
+                    fullName:
+                      type: string
+                    name:
+                      type: string
+                  required:
+                  - arn
+                  - name
+                  type: object
+              type: object
+            availableReplicas:
+              format: int32
+              type: integer
+            blueGreen:
+              properties:
+                activeSelector:
+                  type: string
+                postPromotionAnalysisRunStatus:
+                  properties:
+                    message:
+                      type: string
+                    name:
+                      type: string
+                    status:
+                      type: string
+                  required:
+                  - name
+                  - status
+                  type: object
+                prePromotionAnalysisRunStatus:
+                  properties:
+                    message:
+                      type: string
+                    name:
+                      type: string
+                    status:
+                      type: string
+                  required:
+                  - name
+                  - status
+                  type: object
+                previewSelector:
+                  type: string
+                scaleUpPreviewCheckPoint:
+                  type: boolean
+              type: object
+            canary:
+              properties:
+                currentBackgroundAnalysisRunStatus:
+                  properties:
+                    message:
+                      type: string
+                    name:
+                      type: string
+                    status:
+                      type: string
+                  required:
+                  - name
+                  - status
+                  type: object
+                currentExperiment:
+                  type: string
+                currentStepAnalysisRunStatus:
+                  properties:
+                    message:
+                      type: string
+                    name:
+                      type: string
+                    status:
+                      type: string
+                  required:
+                  - name
+                  - status
+                  type: object
+                stablePingPong:
+                  type: string
+                weights:
+                  properties:
+                    additional:
+                      items:
+                        properties:
+                          podTemplateHash:
+                            type: string
+                          serviceName:
+                            type: string
+                          weight:
+                            format: int32
+                            type: integer
+                        required:
+                        - weight
+                        type: object
+                      type: array
+                    canary:
+                      properties:
+                        podTemplateHash:
+                          type: string
+                        serviceName:
+                          type: string
+                        weight:
+                          format: int32
+                          type: integer
+                      required:
+                      - weight
+                      type: object
+                    stable:
+                      properties:
+                        podTemplateHash:
+                          type: string
+                        serviceName:
+                          type: string
+                        weight:
+                          format: int32
+                          type: integer
+                      required:
+                      - weight
+                      type: object
+                    verified:
+                      type: boolean
+                  required:
+                  - canary
+                  - stable
+                  type: object
+              type: object
+            collisionCount:
+              format: int32
+              type: integer
+            conditions:
+              items:
+                properties:
+                  lastTransitionTime:
+                    format: date-time
+                    type: string
+                  lastUpdateTime:
+                    format: date-time
+                    type: string
+                  message:
+                    type: string
+                  reason:
+                    type: string
+                  status:
+                    type: string
+                  type:
+                    type: string
+                required:
+                - lastTransitionTime
+                - lastUpdateTime
+                - message
+                - reason
+                - status
+                - type
+                type: object
+              type: array
+            controllerPause:
+              type: boolean
+            currentPodHash:
+              type: string
+            currentStepHash:
+              type: string
+            currentStepIndex:
+              format: int32
+              type: integer
+            message:
+              type: string
+            observedGeneration:
+              type: string
+            pauseConditions:
+              items:
+                properties:
+                  reason:
+                    type: string
+                  startTime:
+                    format: date-time
+                    type: string
+                required:
+                - reason
+                - startTime
+                type: object
+              type: array
+            phase:
+              type: string
+            promoteFull:
+              type: boolean
+            readyReplicas:
+              format: int32
+              type: integer
+            replicas:
+              format: int32
+              type: integer
+            restartedAt:
+              format: date-time
+              type: string
+            selector:
+              type: string
+            stableRS:
+              type: string
+            updatedReplicas:
+              format: int32
+              type: integer
+            workloadObservedGeneration:
+              type: string
+          type: object
+      required:
+      - spec
+      type: object
+    RolloutList:
+      type: object
+      description: RolloutList is a list of Rollout
+      properties:
+        apiVersion:
+          type: string
+          description: APIVersion defines the versioned schema (always "argoproj.io/v1alpha1").
+        kind:
+          type: string
+          description: Kind is a string value representing the REST resource (always "RolloutList").
+        metadata:
+          $ref: '#/components/schemas/V1ListMeta'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Rollout'
+          description: List of rollouts.
+      x-kubernetes-group-version-kind:
+        group: argoproj.io
+        version: v1alpha1
+        kind: RolloutList
+    Scale:
+      type: object
+      description: Scale (autoscaling/v1) for the Rollout scale subresource.
+      properties:
+        apiVersion:
+          type: string
+        kind:
+          type: string
+        metadata:
+          $ref: '#/components/schemas/V1ObjectMeta'
+        spec:
+          type: object
+          properties:
+            replicas:
+              type: integer
+              format: int32
+        status:
+          type: object
+          properties:
+            replicas:
+              type: integer
+              format: int32
+            selector:
+              type: string
+      x-kubernetes-group-version-kind:
+        group: autoscaling
+        version: v1
+        kind: Scale
+    V1ObjectMeta:
+      type: object
+      description: ObjectMeta for the Scale subresource.
+      properties:
+        name:
+          type: string
+        namespace:
+          type: string
+        uid:
+          type: string
+        resourceVersion:
+          type: string
+        generation:
+          type: integer
+          format: int64
+        creationTimestamp:
+          type: string
+          format: date-time
+        labels:
+          type: object
+          additionalProperties:
+            type: string
+        annotations:
+          type: object
+          additionalProperties:
+            type: string
+    V1ListMeta:
+      type: object
+      description: ListMeta describes metadata that synthetic resources must have, including lists.
+      properties:
+        continue:
+          type: string
+          description: continue may be set if the user requested a limit in the list request.
+        remainingItemCount:
+          type: integer
+          format: int64
+        resourceVersion:
+          type: string
+        selfLink:
+          type: string
+    IntOrString:
+      description: 'IntOrString mirrors k8s.io/apimachinery/pkg/util/intstr.IntOrString: either an int32 or a string.'
+      oneOf:
+      - type: integer
+        format: int32
+      - type: string
+      x-kubernetes-int-or-string: true
+    Status:
+      type: object
+      description: Status (metav1) returned by delete operations.
+      properties:
+        apiVersion:
+          type: string
+        kind:
+          type: string
+        status:
+          type: string
+        message:
+          type: string
+        reason:
+          type: string
+        code:
+          type: integer
+          format: int32
+    V1LabelSelector:
+      type: object
+      description: Placeholder for io.kubernetes.client.openapi.models.V1LabelSelector; replaced by postprocess.
+      properties:
+        placeholder:
+          type: string
+    V1PodTemplateSpec:
+      type: object
+      description: Placeholder for io.kubernetes.client.openapi.models.V1PodTemplateSpec; replaced by postprocess.
+      properties:
+        placeholder:
+          type: string
