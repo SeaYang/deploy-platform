@@ -9,7 +9,7 @@ const router = useRouter()
 
 /**
  * 菜单项：index 与路由路径保持一致，便于高亮与跳转。
- * 顶层菜单：后台配置（含应用管理 / 集群管理 / 应用集群管理 / K8s 集群凭证）。
+ * 顶层菜单：后台配置（含应用管理 / 集群管理 / 应用集群管理 / K8s 集群凭证 / 定时任务）。
  */
 interface MenuItem {
   index: string
@@ -28,6 +28,7 @@ const menus: MenuItem[] = [
       { index: '/cluster', title: '集群管理', icon: '' },
       { index: '/app-kubernetes-cluster', title: '应用集群管理', icon: '' },
       { index: '/kubernetes-cluster-credential', title: 'K8s 集群凭证', icon: '' },
+      { index: '/cron-job', title: '定时任务', icon: '' },
     ],
   },
 ]

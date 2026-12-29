@@ -42,6 +42,12 @@ const router = createRouter({
           component: () =>
             import('@/views/kubernetes-cluster-credential/KubernetesClusterCredentialList.vue'),
         },
+        {
+          // 定时任务（后台配置）：基于 cron_job 表自研调度，任务增删改 / 启停 / 手动触发 / 停止 / 执行日志
+          path: 'cron-job',
+          name: 'cron-job',
+          component: () => import('@/views/cron-job/CronJobList.vue'),
+        },
       ],
     },
     {

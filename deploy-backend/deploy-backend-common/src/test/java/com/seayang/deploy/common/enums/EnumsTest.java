@@ -77,4 +77,30 @@ class EnumsTest {
         assertNull(ProgrammingLanguageEnum.ofCode("Node.js"));
         assertNull(ProgrammingLanguageEnum.ofCode(null));
     }
+
+    @Test
+    void misfirePolicyCodes() {
+        // 与 cron_job.misfire_policy 字段注释保持一致
+        assertEquals("fire_now", MisfirePolicyEnum.FIRE_NOW.getCode());
+        assertEquals("fire_once", MisfirePolicyEnum.FIRE_ONCE.getCode());
+        assertEquals("skip", MisfirePolicyEnum.SKIP.getCode());
+    }
+
+    @Test
+    void misfirePolicyOfCode() {
+        assertEquals(MisfirePolicyEnum.FIRE_NOW, MisfirePolicyEnum.ofCode("fire_now"));
+        assertEquals(MisfirePolicyEnum.FIRE_ONCE, MisfirePolicyEnum.ofCode("fire_once"));
+        assertEquals(MisfirePolicyEnum.SKIP, MisfirePolicyEnum.ofCode("skip"));
+        assertNull(MisfirePolicyEnum.ofCode("FIRE_NOW"));
+        assertNull(MisfirePolicyEnum.ofCode("retry"));
+        assertNull(MisfirePolicyEnum.ofCode(null));
+    }
+
+    @Test
+    void misfirePolicyIsValidCode() {
+        assertTrue(MisfirePolicyEnum.isValidCode("skip"));
+        assertFalse(MisfirePolicyEnum.isValidCode("ignore"));
+        assertFalse(MisfirePolicyEnum.isValidCode(""));
+        assertFalse(MisfirePolicyEnum.isValidCode(null));
+    }
 }
