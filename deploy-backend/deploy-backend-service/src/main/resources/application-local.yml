@@ -1,0 +1,30 @@
+# 本地开发环境：MySQL 单机 + Redis 单机（无密码）
+spring:
+  # Redis 单机：按 Spring 原生写法配置，Redisson starter 自动推断为 standalone 模式。
+  # 单机默认参数已满足需求，不需要 Redisson 专有配置（readMode / lockWatchdogTimeout / 订阅连接池等取默认值）
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      timeout: 3s
+
+  # 数据源配置（参照 pipeline-server，数据库为 deploy）
+  # 说明：Druid 由 MybatisPlusConfig 手动装配（druid-spring-boot-3-starter 自动配置与 Boot 4 不兼容），
+  # 连接信息与池参数统一绑定到 spring.datasource.druid 前缀下
+  datasource:
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://127.0.0.1:3306/deploy?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      username: root
+      password: admin
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false

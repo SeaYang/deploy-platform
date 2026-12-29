@@ -33,6 +33,17 @@
             <artifactId>spring-boot-starter-aspectj</artifactId>
         </dependency>
 
+        <!-- Redisson：分布式锁实现（DistributedLockService / @DistributedLock），按 spring.data.redis.* 自动装配单机 / 哨兵 / Cluster。
+             版本与 Boot 4 适配的 -40 模块由父 POM dependencyManagement 统一管理 -->
+        <dependency>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson-spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson-spring-data-40</artifactId>
+        </dependency>
+
         <!-- Lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
