@@ -57,6 +57,8 @@ class LoginStateApiIntegrationTest {
                 {"/cluster/page"},
                 {"/cluster/types"},
                 {"/app-kubernetes-cluster/page"},
+                {"/cron-job/page"},
+                {"/cron-job/log/page"},
         };
         for (String[] c : cases) {
             anonymous(restTestClient.get().uri(c[0]))
