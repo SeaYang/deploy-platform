@@ -5,6 +5,11 @@ spring:
   application:
     name: deploy-backend
 
+  # 默认激活 local profile：Redis 与数据库的连接信息按环境写在 application-{profile}.yml 中，
+  # 公共配置不放任何连接信息。线上启动时通过 SPRING_PROFILES_ACTIVE 覆盖
+  profiles:
+    default: local
+
   # Jackson 配置：Date 字段统一序列化为 yyyy-MM-dd HH:mm:ss（参照 pipeline-server），
   # 前端拿到即为可读字符串，无需再转
   jackson:
@@ -17,26 +22,6 @@ spring:
         # 本地开发默认不注册到 Nacos；需要时改为 true 并配置 server-addr
         enabled: false
         server-addr: 127.0.0.1:8848
-
-  # 数据源配置（参照 pipeline-server，数据库为 deploy）
-  # 说明：Druid 由 MybatisPlusConfig 手动装配（druid-spring-boot-3-starter 自动配置与 Boot 4 不兼容），
-  # 连接信息与池参数统一绑定到 spring.datasource.druid 前缀下
-  datasource:
-    druid:
-      driver-class-name: com.mysql.cj.jdbc.Driver
-      url: jdbc:mysql://127.0.0.1:3306/deploy?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
-      username: root
-      password: admin
-      initial-size: 5
-      min-idle: 5
-      max-active: 20
-      max-wait: 60000
-      time-between-eviction-runs-millis: 60000
-      min-evictable-idle-time-millis: 300000
-      validation-query: SELECT 1
-      test-while-idle: true
-      test-on-borrow: false
-      test-on-return: false
 
   # 允许 Bean 定义覆盖
   main:
@@ -76,3 +61,13 @@ kubernetes:
     connect-timeout-ms: 10000
     read-timeout-ms: 30000
     user-agent: deploy-platform
+
+# 分布式锁（Redisson RLock）
+deploy:
+  lock:
+    # 锁 key 统一前缀，业务侧传入的 key 不含前缀
+    key-prefix: "deploy:lock:"
+    # 默认等待时长：0 表示只试一次，拿不到立即失败
+    default-wait-time: 0s
+    # 等待时长上限：显式传入的 waitTime 超过该值时截断并记 warn，防止无限等待耗尽线程
+    max-wait-time: 30s

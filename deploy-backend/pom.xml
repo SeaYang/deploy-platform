@@ -37,6 +37,8 @@
         <druid.version>1.2.28</druid.version>
         <!-- K8s 官方 Java 客户端：对应 K8s 1.23 API 模型，本期只用 VersionApi / CoreV1Api，对旧版集群向后兼容 -->
         <kubernetes-client.version>17.0.1</kubernetes-client.version>
+        <!-- Redisson：分布式锁实现（RLock）。starter 默认捆绑 redisson-spring-data-42，当前 Boot 4.0.x 需换成 -40，见下方 dependencyManagement -->
+        <redisson.version>4.9.0</redisson.version>
         <reversion>1.0.0</reversion>
     </properties>
 
@@ -93,6 +95,27 @@
                 <groupId>io.kubernetes</groupId>
                 <artifactId>client-java</artifactId>
                 <version>${kubernetes-client.version}</version>
+            </dependency>
+
+            <!-- Redisson 分布式锁（由 common 模块引入）。
+                 starter 4.9.0 默认捆绑 redisson-spring-data-42（面向 Boot 4.2），当前 Boot 4.0.x 需要 -40，
+                 否则运行时 AbstractMethodError。捆绑模块随 starter 版本变化（4.0–4.5 捆绑 -40，4.6–4.7 捆绑 -41，
+                 4.9.0 捆绑 -42），每次升级 starter 都要重新核对：mvn dependency:tree -Dincludes=org.redisson -->
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-boot-starter</artifactId>
+                <version>${redisson.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.redisson</groupId>
+                        <artifactId>redisson-spring-data-42</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson-spring-data-40</artifactId>
+                <version>${redisson.version}</version>
             </dependency>
 
             <!-- 子模块版本管理 -->

@@ -1,0 +1,38 @@
+# 生产环境模板：MySQL + Redis Cluster（默认不激活，按需启用并补全连接信息）
+# 启动：SPRING_PROFILES_ACTIVE=prod java -jar deploy-backend-service-1.0.0.jar
+spring:
+  # Redis Cluster：需要 readMode / lockWatchdogTimeout 等 Redisson 专有参数时改用 redisson.config 内嵌 YAML。
+  # 注意：一旦使用该写法，spring.data.redis.* 会被 Redisson 忽略，连接信息必须写在这里。
+  # readMode 设为 MASTER：锁的加 / 解 / 续期全部是写命令（EVAL），本就路由到主节点；设 MASTER 是为了保证
+  # isHeldByCurrentThread()（HEXISTS 读命令）不因从库复制滞后返回错误结果
+  redis:
+    redisson:
+      config: |
+        clusterServersConfig:
+          nodeAddresses:
+            - "redis://${REDIS_NODE_1}:6379"
+            - "redis://${REDIS_NODE_2}:6379"
+            - "redis://${REDIS_NODE_3}:6379"
+          password: ${REDIS_PASSWORD}
+          readMode: MASTER
+          scanInterval: 1000
+          lockWatchdogTimeout: 30000
+          # 每个连接默认最多 7 个订阅；Pub/Sub 等锁线程各占一个订阅，按实例并发等锁线程数预留
+          subscriptionConnectionPoolSize: 50
+
+  datasource:
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://${MYSQL_HOST}:3306/deploy?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      username: ${MYSQL_USERNAME}
+      password: ${MYSQL_PASSWORD}
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
